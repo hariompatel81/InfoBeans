@@ -42,44 +42,45 @@ def floor_division(a,b):
 def power(a,b):
   return a**b
 
-while True:
-  print()
-  print("Enter 1 for 'Addition' operation :")
-  print("Enter 2 for 'Substraction' operation :")
-  print("Enter 3 for 'Multiplication' operation :")
-  print("Enter 4 for 'Division' operation :")
-  print("Enter 5 for 'Modulus' operation :")
-  print("Enter 6 for 'Floor Division' operation :")
-  print("Enter 7 for 'Power' operation :")
-  print("Enter 8 for 'Exit' :")
-  print()
-
-  number = int(input("Select Option : "))
-  if number == 8:
-    break
-
-  elif number < 1 or number > 8:
-    print("\nInvalid Input...")
-
-  else :
+def main():
+  while True:
     print()
-    a = int(input("Enter first number."))
-    b = int(input("Enter secound number."))
-    if number == 1:
-      print(f"Addition is : {addition(a,b)}")
-    elif number == 2:
-      print(f"Substraction is : {substraction(a,b)}")
-    elif number == 3:
-      print(f"Multiplication is : {multiplication(a,b)}")
-    elif number == 4:
-      print(f"Division is : {division(a,b)}")
-    elif number == 5:
-      print(f"Modulus is : {modulus(a,b)}")
-    elif number == 6:
-      print(f"Floor Division is : {floor_division(a,b)}")
+    print("Enter 1 for 'Addition' operation :")
+    print("Enter 2 for 'Substraction' operation :")
+    print("Enter 3 for 'Multiplication' operation :")
+    print("Enter 4 for 'Division' operation :")
+    print("Enter 5 for 'Modulus' operation :")
+    print("Enter 6 for 'Floor Division' operation :")
+    print("Enter 7 for 'Power' operation :")
+    print("Enter 8 for 'Exit' :")
+    print()
+
+    number = int(input("Select Option : "))
+    if number == 8:
+      break
+
+    elif number < 1 or number > 8:
+      print("\nInvalid Input...")
+
     else :
-      print(f"{a} to the power {b} is : {power(a,b)}")
+      print()
+      a = int(input("Enter first number."))
+      b = int(input("Enter secound number."))
+      if number == 1:
+        print(f"Addition is : {addition(a,b)}")
+      elif number == 2:
+        print(f"Substraction is : {substraction(a,b)}")
+      elif number == 3:
+        print(f"Multiplication is : {multiplication(a,b)}")
+      elif number == 4:
+        print(f"Division is : {division(a,b)}")
+      elif number == 5:
+        print(f"Modulus is : {modulus(a,b)}")
+      elif number == 6:
+        print(f"Floor Division is : {floor_division(a,b)}")
+      else :
+        print(f"{a} to the power {b} is : {power(a,b)}")
 
-
+main()
 
   
