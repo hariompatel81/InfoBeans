@@ -3,7 +3,9 @@
 '''
 
 class Book:
+
   collection = []
+
   def __init__(self, title, auther, ISBN):
     self.title = title
     self.auther = auther

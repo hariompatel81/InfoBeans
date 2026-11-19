@@ -10,12 +10,6 @@ Apply discounts based on purchase value.
 Generate a final bill. 
 Bonus: Implement removing an item and checking product availability. 
 '''
-def add_to_card():
-  pass
-
-def display_product(product):
-  for key, value in product.items():
-    print(f"{key} : {value}")
 
 product = {
   "water bottal" : 100,
@@ -30,6 +24,23 @@ product = {
 }
 
 price_item_wise = {}
+item_wise_total_cost = {}
+
+def display_product(product):
+  for key, value in product.items():
+    print(f"{key} : {value}")
+
+def calc_item_wise_total_cost(product, price_item_wise):
+  total = 0
+  for key in price_item_wise:
+    total += int(product[key]) * int(price_item_wise[key])
+  return total
+
+def apply_discount(amount):
+  if amount > 1000:
+    return amount * 0.95
+  else:
+    print(f"you need to percesh {1000-amount} rupees product more to get 10% discount...")
 
 while True:
   ans = input("Do you want to perches more items (y/n):")
@@ -37,5 +48,8 @@ while True:
     name = input("Enter item name : ")
     quantity = input("Enter item quantity :")
     price_item_wise[name] = quantity
+  else:
+    break
 
-
+total = calc_item_wise_total_cost(product, price_item_wise)
+print(f"Final bill : {apply_discount(total)}")

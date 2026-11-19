@@ -36,7 +36,7 @@ class Employee:
   __count = 0
 
   def __init__(self, emp_id, name, department, salary):
-    self.__id = emp_id
+    self.__emp_id = emp_id
     self.__name = name
     self.__department = department
     self.__salary = salary
@@ -52,7 +52,7 @@ class Employee:
     return cls.__count
 
   def display(self):
-    print(f"ID : {self.__id} Name : {self.__name} Department : {self.__department} Salary : {self.__salary}")
+    print(f"ID : {self.__emp_id} Name : {self.__name} Department : {self.__department} Salary : {self.__salary}")
 
   def increase_salary(self, persent):
     self.__salary += self.__salary * persent / 100

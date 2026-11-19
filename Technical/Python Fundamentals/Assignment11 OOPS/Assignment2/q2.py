@@ -20,78 +20,50 @@ static methods
 class variables
 validations
 '''
+class Account:
 
-class Accounts:
-  bank_intrest_rate = 5
-  min_Balance = 1000
-  counter = 0
+  interest_rate = 5
+  MIN_BALANCE = 1000
+  __counter = 0
+
   def __init__(self, name, balance):
-    Accounts.counter += 1
-    self.__account_no = 1000 + Accounts.counter
+    Account.__counter += 1
+    self.__account_no = 1000 + Account.__counter
     self.__name = name
     self.__balance = balance
-
-  def get_acc_no(self):
-    return self.__account_no
-
-  def get_name(self):
-    return self.__name
 
   def get_balance(self):
     return self.__balance
   
-  def deposit(self, balance):
-    if balance <= 0:
-      print("Invalide balance...")
-    else :
-      self.__balance += balance
+  def deposit(self, amount):
+    if amount <= 0:
+      print("Deposit amount must be greater than 0")
+    else:
+      self.__balance += amount
       print("Deposit successfully...")
 
-  def withdrow(self, balance):
-    if self.__balance >= balance:
-      self.__balance -= balance
-      print("Withdrow Successfully...")
-    else :
-      print("Invalide Balance...")
-
-  def check_balance(self):
-    print(f"Balance : {self.__balance}")
+  def withdraw(self, amount):
+    if amount <= 0:
+      print("Amount must be greater than 0...")
+    elif amount > self.__balance:
+      print("Insufficient balance...")
+    elif not Account.check_minimum_balance(self.__balance - amount):
+      print(f"Denied. minimum balance {Account.MIN_BALANCE} must be maintained...")
+    else:
+      self.__balance -= amount
+      print("Withdraw Successfully...")
+      
+  def display(self):
+    print(f"Account Number : {self.__account_no} Name : {self.__name} Balance : {self.__balance}")
 
   @staticmethod
-  def check_minimum_balance(a1):
-    return a1.__balance >= Accounts.min_balance
+  def check_minimum_balance(balance):
+    return balance >= Account.MIN_BALANCE
 
-
-class Bank:
-  all_accounts = {}
-  interest_rate = 5
-
-  def add_account(self, acc):
-    if acc.get_acc_no() not in Bank.all_accounts :
-      Bank.all_accounts[acc.get_acc_no] = [acc.get_acc_no(), acc.get_name(), acc.get_balance()]
-      print("Account added successfully...")
-    else :
-      print("Account already exist...")
-
-  def remove_account(self, acc):
-    if acc.get_acc_no in Bank.all_accounts :
-      Bank.all_accounts.pop(acc.get_acc_no)
-      print("Account removed successfully...")
-    else :
-      print("Account not exist...")
-
-  
-
-
-Accounts.check_minimum_balance()
-a1 = Accounts("Hariom", 1000)
-a2 = Accounts("Shyam", 2000)
-a1.check_balance()
+a1 = Account("Hariom", 1000)
+a1.display()
 a1.deposit(1000)
-a1.check_balance()
-a1.withdrow(500)
-a1.check_balance()
-
-b1 = Bank()
-b1.add_account(a1)
-
+a1.display()
+a1.withdraw(500)
+a1.display()
+print(f"Is minimum balance ok : {Account.check_minimum_balance(a1.get_balance())}")
