@@ -15,15 +15,15 @@ class Animal:
 
 class Dog(Animal):
   def sound(self):
-    print("Dog sound")
+    print("Dog : Bark")
 
 class Cat(Animal):
   def sound(self):
-    print("Cat sound")
+    print("Cat : Meow")
 
 class Cow(Animal):
   def sound(self):
-    print("Cow sound")
+    print("Cow : Moo")
 
 a1 = Animal()
 d1 = Dog()

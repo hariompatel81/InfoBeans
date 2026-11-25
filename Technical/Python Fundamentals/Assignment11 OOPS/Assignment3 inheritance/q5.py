@@ -18,45 +18,52 @@ class BankAccount:
     self._balance = 0
 
   def deposit(self, amount):
-    self._balance += amount
+    if amount > 0:
+      self._balance += amount
+    else :
+      print("Invalid deposit amount")
 
   def display_balance(self):
     print(f"Balance : {self._balance}")
 
-  def withdraw(self,amount):
-    self._balance -= amount
-
+  def withdraw(self, amount):
+    if amount <= 0:
+      print("Invalid withdrawal amount")
+    elif amount <= self._balance:
+      self._balance -= amount
+    else:
+      print("Insufficient balance")
 
 class SavingsAccount(BankAccount):
-  def __init__(self):
-    super().__init__()
-    self.__day = 0
-
-  def withdraw(self, amount, days):
-    par_day_amount = 1
-    if amount > 1 and amount < 10000:
-      par_day_amount = 1
-    elif amount > 10000 and amount < 20000:
-      par_day_amount = 2
-    elif amount > 20000 and amount < 100000:
-      par_day_amount = 3
-    else : 
-      par_day_amount = 10
-
-    self.deposit(days*par_day_amount)
-    super().withdraw(amount)
-
+  def withdraw(self, amount):
+    if amount <= 0:
+      print("Invalid withdrawal amount")
+    elif self._balance -amount >= 1000:
+      self._balance -= amount
+    else:
+      print("Minimum balance of 1000 must be maintained") 
 class CurrentAccount(BankAccount):
-  pass
+  def withdraw(self, amount):
+    if amount <= 0:
+      print("Invalid withdrawal amount")
+    elif self._balance - amount >= -50000:
+      self._balance -= amount
+    else:
+      print("Overdraft limit exceeded")
 
 sa = SavingsAccount()
 sa.deposit(100000)
 sa.display_balance()
-sa.withdraw(100000, 300)
+sa.withdraw(99000)
 sa.display_balance()
+sa.withdraw(1000)
 
 ca = CurrentAccount()
 ca.deposit(100000)
 ca.display_balance()
 ca.withdraw(100000)
+ca.display_balance()
+ca.withdraw(50000)
+ca.display_balance()
+ca.withdraw(50000)
 ca.display_balance()

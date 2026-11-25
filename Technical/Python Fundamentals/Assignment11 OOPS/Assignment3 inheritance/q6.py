@@ -15,19 +15,19 @@ Implement duties().
 '''
 class HospitalStaff:
   def duties(self):
-    print("Hospital stack duties")
+    print("Hospital staff duties")
 
 class Doctor(HospitalStaff):
   def duties(self):
-    print("Doctor duties")
+    print("Doctor : Diagnoses patients, prescribes treatment, and performs medical procedures.")
 
 class Nurse(HospitalStaff):
   def duties(self):
-    print("Nurse duties")
+    print("Nurse : Monitors patients, administers medicines, and assist doctors.")
 
 class Receptionist(HospitalStaff):
   def duties(self):
-    print("Receptionist duties")
+    print("Receptionist : Registers patients, manages appointments, and hendles inquiries")
 
 d1 = Doctor()
 d1.duties()

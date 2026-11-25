@@ -28,3 +28,12 @@ def find_longest_substring(str):
 
 str = input("Enter string :")
 print(f"Longest sub string : {find_longest_substring(str)}")
+
+
+# s = "abcabcbb"
+# l_sub = ""
+# for i in range(len(s)-1):
+#   for j in range(i+1, len(s)+1):
+#     if len(s[i:j]) == len(set(s[i:j]))
+#       for ch in s[i:j]:
+#         if count(ch)
