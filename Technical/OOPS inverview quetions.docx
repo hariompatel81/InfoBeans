@@ -1,0 +1,27 @@
+1) What is Python?
+--->Python is a high-level, general-purpose, dynamically typed programming language. It supports multiple programming paradigms, including object-oriented, procedural and functional programming. It is widely used in web development, automation, data science, artificial intelligence and backend development.
+
+2.) Why is Python called a high-level language?
+---> A high-level language allows developers to write programs without directly managing most hardware-level operations.
+Python handles many implementation details for you, including memory allocation and object management.
+
+c example
+#include <stdio.h>
+
+int main() {
+    int a = 10;
+    int b = 20;
+    int sum = a + b;
+
+    printf("%d", sum);
+    return 0;
+}
+
+python example
+
+a = 10
+b = 20
+
+sum = a + b
+
+print(sum)

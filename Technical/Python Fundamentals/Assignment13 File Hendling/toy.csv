@@ -1,0 +1,9 @@
+id,name,email,department,city,salary_inr,hire_date,is_active
+1,Aarav Sharma,aarav.sharma@example.in,Engineering,Indore,850000,2023-04-12,true
+2,Priya Patel,priya.patel@example.in,Product,Bengaluru,1120000,2022-08-01,true
+3,Rohan Verma,rohan.verma@example.in,Marketing,Mumbai,640000,2024-01-15,true
+4,Ananya Iyer,ananya.iyer@example.in,Data Science,Hyderabad,980000,2023-11-20,false
+5,Vikram Nair,vikram.nair@example.in,Sales,Pune,720000,2024-06-03,true
+6,Neha Gupta,neha.gupta@example.in,Finance,Delhi,890000,2021-09-10,true
+7,Kabir Joshi,kabir.joshi@example.in,Engineering,Indore,790000,2024-02-28,true
+8,Meera Kulkarni,meera.kulkarni@example.in,HR,Chennai,580000,2023-07-19,false
