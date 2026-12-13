@@ -1,0 +1,3 @@
+python is awesome
+today we learn aws ec2
+

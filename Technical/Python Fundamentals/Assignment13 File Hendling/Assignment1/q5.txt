@@ -1,0 +1,1 @@
+Print cursor position after each operation

@@ -1,0 +1,5 @@
+Python is high level
+Platform independent
+multiperadigm
+Open source
+interprited and compiled programming language.

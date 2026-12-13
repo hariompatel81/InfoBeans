@@ -1,0 +1,47 @@
+{
+    "1001": {
+        "Patient ID": 1001,
+        "Name": "Hariom",
+        "Age": 21,
+        "Gender": "Male",
+        "Disease": "helthy",
+        "Contact Details": "8103401624",
+        "Registration Date": "07/12/2026"
+    },
+    "1002": {
+        "Patient ID": 1002,
+        "Name": "Harshit",
+        "Age": 23,
+        "Gender": "Male",
+        "Disease": "helthy",
+        "Contact Details": "1112223334",
+        "Registration Date": "07/12/2026"
+    },
+    "1003": {
+        "Patient ID": 1003,
+        "Name": "Kapil",
+        "Age": 23,
+        "Gender": "Male",
+        "Disease": "helthy",
+        "Contact Details": "2223334445",
+        "Registration Date": "07/12/2026"
+    },
+    "1004": {
+        "Patient ID": 1004,
+        "Name": "Kashish",
+        "Age": 21,
+        "Gender": "Female",
+        "Disease": "helthy",
+        "Contact Details": "3334445556",
+        "Registration Date": "07/12/2026"
+    },
+    "1005": {
+        "Patient ID": 1005,
+        "Name": "Koshiki",
+        "Age": 20,
+        "Gender": "Female",
+        "Disease": "helthy",
+        "Contact Details": "5556666777",
+        "Registration Date": "07/12/2026"
+    }
+}
