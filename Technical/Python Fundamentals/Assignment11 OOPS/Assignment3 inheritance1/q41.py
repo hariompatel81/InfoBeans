@@ -45,5 +45,6 @@ class BickRide(Ride):
   def fare_calculation(self):
     print("fare calculation...")
 
-class CabRide()
+class CabRide(Ride):
+  pass
 

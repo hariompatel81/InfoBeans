@@ -8,11 +8,11 @@ class HospitalManagement:
     print("="*50)
     print("1. Patient Management...")
     print("2. Doctor Management...")
-    print("3. Appointment Management...")
-    print("4. Emergency Management...")
-    print("5. Billing Management...")
-    print("6. Medical Records...")
-    print("7. Hospital Reports...")
+    # print("3. Appointment Management...")
+    # print("4. Emergency Management...")
+    # print("5. Billing Management...")
+    # print("6. Medical Records...")
+    # print("7. Hospital Reports...")
     print("8. Exit...")
 
   def patient_op(self):
@@ -115,16 +115,16 @@ def main():
           hospital.patient_op()
         case 2 :
           print('Doctor Management...')
-        case 3 :
-          print('Appointment Management...')
-        case 4 :
-          print('Emergency Management...')
-        case 5 :
-          print('Billing Management...')
-        case 6 :
-          print('Medical Records...')
-        case 7 :
-          print('Hospital Reports...')
+        # case 3 :
+        #   print('Appointment Management...')
+        # case 4 :
+        #   print('Emergency Management...')
+        # case 5 :
+        #   print('Billing Management...')
+        # case 6 :
+        #   print('Medical Records...')
+        # case 7 :
+        #   print('Hospital Reports...')
         case 8 :
           break
         case _ :

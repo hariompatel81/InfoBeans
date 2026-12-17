@@ -1,0 +1,274 @@
+Q3.Section C: MySQL Database and SQL Queries (50 Marks)
+
+For this section, consider the following Hospital Management System database.
+Database Schema
+The database contains 9 tables.
+
+----------------------------------------------------------------------------------
+
+
+1. Department
+Column	Data Type	Constraint
+department_id	INT	PK
+department_name	VARCHAR(100)	UNIQUE
+location	VARCHAR(100)	
+CREATE DATABASE hospital_db;
+
+USE hospital_db;
+
+CREATE TABLE department (
+  department_id INT PRIMARY KEY AUTO_INCREMENT,
+  department_name VARCHAR(100) UNIQUE,
+  location VARCHAR(100)
+);
+
+INSERT INTO department (department_name, location) VALUES ('d1', 'second flore'), ('d2', 'third flore'), ('d3', 'fourth flore'), ('d4', 'first flore'), ('d5', 'fifth flore');
+
+SELECT * FROM department;
+-------------------------------------------------------------------------------
+
+2. Doctor
+Column	Data Type	Constraint
+doctor_id	INT	PK
+doctor_name	VARCHAR(100)	
+specialization	VARCHAR(100)	
+salary	DECIMAL(10,2)	
+department_id	INT	FK
+
+
+CREATE TABLE doctor (
+  doctor_id	INT	PRIMARY KEY AUTO_INCREMENT,
+  doctor_name	VARCHAR(100),	
+  specialization VARCHAR(100),	
+  salary DECIMAL(10,2),	
+  department_id	INT,
+  CONSTRAINT fk_department_id FOREIGN KEY (department_id) REFERENCES department(department_id)
+);
+
+INSERT INTO doctor(doctor_name, specialization, salary, department_id) VALUES
+('hariom','s1',50000,3),
+('shyam','s2',40000,2),
+('ram','s3',60000,1),
+('som','s4',50000,4),
+('sujal','s5',100000,5);
+
+SELECT * FROM doctor;
+
+-----------------------------------------------------------------------
+
+3. Patient
+Column	Data Type	Constraint
+3. Patient
+Column	Data Type	Constraint
+patient_id	INT	PK
+patient_name	VARCHAR(100)	
+gender	VARCHAR(10)	
+age	INT	
+city	VARCHAR(100)	
+phone	VARCHAR(15)	UNIQUE
+
+
+CREATE TABLE patient (
+  patient_id INT	PRIMARY KEY AUTO_INCREMENT,
+  patient_name VARCHAR(100),	
+  gender VARCHAR(10),	
+  age	INT,	
+  city	VARCHAR(100),	
+  phone	VARCHAR(15)	UNIQUE
+);
+
+INSERT INTO patient (patient_name, gender, age, city, phone) VALUES
+('p1','M',43,'indore','1112223334'),
+('p2','M',40,'indore','1112223335'),
+('p3','F',23,'indore','1112223336'),
+('p4','M',63,'indore','1112223337'),
+('p5','F',15,'indore','1112223338');
+
+SELECT * FROM patient;
+
+--------------------------------------------------------------------------------
+
+4. Appointment
+Column	Data Type	Constraint
+appointment_id	INT	PK
+patient_id	INT	FK
+doctor_id	INT	FK
+appointment_date	DATE	
+status	VARCHAR(30)	
+
+CREATE TABLE appointment (
+  appointment_id	INT	PRIMARY KEY AUTO_INCREMENT,
+  patient_id	INT,
+  doctor_id	INT,
+  appointment_date DATE,	
+  status VARCHAR(30),
+  CONSTRAINT fk_patient_id FOREIGN KEY (patient_id) REFERENCES patient(patient_id),
+  CONSTRAINT fk_doctor_id FOREIGN KEY (doctor_id) REFERENCES doctor(doctor_id)	
+);
+
+INSERT INTO appointment (patient_id, doctor_id, appointment_date, status) VALUES
+(2,3,'2026-12-17','s1'),
+(4,1,'2026-12-16','s2'),
+(1,2,'2026-12-15','s3'),
+(3,4,'2026-12-14','s4'),
+(5,5,'2026-12-13','s5');
+
+SELECT * FROM appointment;
+
+-----------------------------------------------------------------------------------
+
+5. Medical_Record
+Column	Data Type	Constraint
+record_id	INT	PK
+appointment_id	INT	UNIQUE, FK
+diagnosis	VARCHAR(255)	
+treatment	VARCHAR(255)	
+record_date	DATE	
+
+CREATE TABLE medical_record (
+  record_id INT PRIMARY KEY AUTO_INCREMENT,
+  appointment_id INT,
+  diagnosis VARCHAR(255),
+  treatment VARCHAR(255),
+  record_date DATE,
+  CONSTRAINT fk_appointment_id FOREIGN KEY (appointment_id) REFERENCES appointment(appointment_id)
+); 
+
+INSERT INTO medical_record (appointment_id, diagnosis, treatment, record_date) VALUES
+(2,'d1','t1','2026-12-14'),
+(1,'d2','t2','2026-12-15'),
+(3,'d3','t3','2026-12-16'),
+(5,'d4','t4','2026-12-17'),
+(4,'d5','t5','2026-12-13');
+
+SELECT * FROM medical_record;
+
+---------------------------------------------------------------------------
+
+6. Prescription
+Column	Data Type	Constraint
+prescription_id	INT	PK
+appointment_id	INT	FK
+doctor_id	INT	FK
+prescription_date	DATE	
+
+CREATE TABLE prescription (
+  prescription_id	INT	PRIMARY KEY AUTO_INCREMENT,
+  appointment_id	INT,
+  doctor_id	INT,
+  prescription_date	DATE,
+  CONSTRAINT fk_apm_id FOREIGN KEY (appointment_id) REFERENCES appointment(appointment_id),
+  CONSTRAINT fk_dr_id FOREIGN KEY (doctor_id) REFERENCES doctor(doctor_id)
+);
+
+INSERT INTO prescription (appointment_id, doctor_id, prescription_date) VALUES
+(4,2,'2026-12-13'),
+(3,1,'2026-12-14'),
+(2,3,'2026-12-15'),
+(5,4,'2026-12-16'),
+(4,5,'2026-12-17');
+
+SELECT * FROM prescription;
+-------------------------------------------------------------------------------
+
+7. Medicine
+Column	Data Type	Constraint
+medicine_id	INT	PK
+medicine_name	VARCHAR(100)	
+price	DECIMAL(10,2)	
+manufacturer	VARCHAR(100)	
+
+CREATE TABLE medical (
+  medical_id INT PRIMARY KEY AUTO_INCREMENT,
+  medicine_name VARCHAR(100),
+  price DECIMAL(10,2),
+  manufacturer VARCHAR(100)
+);
+
+INSERT INTO medical (medicine_name, price, manufacturer) VALUES 
+('me1',2000,'manu1'),
+('me2',3000,'manu2'),
+('me3',4000,'manu3'),
+('me4',5000,'manu4'),
+('me5',6000,'manu5');
+
+SELECT * FROM medical;
+
+-------------------------------------------------------------------------
+8. Prescription_Item
+Column	Data Type	Constraint
+prescription_id	INT	PK, FK
+medicine_id	INT	PK, FK
+quantity	INT	
+dosage	VARCHAR(100)	
+
+CREATE TABLE prescription_item(
+  prescription_id	INT	PRIMARY KEY AUTO_INCREMENT,
+  medicine_id	INT	PRIMARY KEY,
+  quantity	INT,
+  dosage	VARCHAR(100)
+  FOREIGN KEY prescription_item(prescription_id) REFERENCES prescription(prescription_id),
+  FOREIGN KEY prescription_item(medicine_id) REFERENCES medical(medical_id),
+)
+
+9. Bill
+Column	Data Type	Constraint
+bill_id	INT	PK
+appointment_id	INT	UNIQUE, FK
+total_amount	DECIMAL(10,2)	
+payment_status	VARCHAR(30)	
+bill_date	DATE
+
+
+----------------------------------------------------------------------------------------
+Database Relationships
+Hospital Management ER Relationship Overview
+
+DEPARTMENT
+1 : Many
+DOCTOR
+
+Doctor and Patient meet through Appointments
+
+PATIENT
+
+DOCTOR
+
+Both have 1 : Many relationship with Appointment
+APPOINTMENT
+
+MEDICAL_RECORD
+
+PRESCRIPTION
+
+BILL
+
+
+Prescription → Prescription_Item ← Medicine
+PRESCRIPTION_ITEM
+
+Prescription and Medicine have a many-to-many relationship resolved through Prescription_Item.
+
+
+---------------------------------------------------------------------------
+
+SQL Questions (5 Marks Each)
+Q4. INNER JOIN – Basic Join
+
+Display the following information for all appointments:
+- Appointment ID
+- Patient Name
+- Doctor Name
+- Appointment Date
+- Department Name
+
+
+SELECT appointment.id, patient.patient_name, doctor.doctore_name, appointment.appointment_date, department.department_name
+ FROM appointment 
+  INNER JOIN patient
+    ON patient.patient_id = appointment.patient_id
+  INNER JOIN doctor
+    ON doctor.doctor_id = 
+
+
+
